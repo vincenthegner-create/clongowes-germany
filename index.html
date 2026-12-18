@@ -4,11 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clongowes Alumni Deutschland</title>
-<meta name="description" content="Informelles Netzwerk deutscher Clongowes-Alumni — sag uns, ob du dabei bist.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+<meta name="description" content="Ein Netzwerk der deutschen Ehemaligen des Clongowes Wood College. Trag dich ein und sei beim ersten Treffen dabei.">
+<meta name="theme-color" content="#52426A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Clongowes Alumni Deutschland">
+<meta property="og:title" content="Clongowes Alumni Deutschland">
+<meta property="og:description" content="Ein Netzwerk der deutschen Ehemaligen des Clongowes Wood College. Trag dich ein und sei beim ersten Treffen dabei.">
+<meta property="og:url" content="https://clongowes-germany.de/">
+<link rel="preload" href="/fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/roboto-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/roboto-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(/fonts/roboto-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(/fonts/roboto-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(/fonts/roboto-latin-ext-700-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(/fonts/roboto-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
   :root{
     --purple:#52426A;         /* Clongowes-Violett */
     --purple-dark:#3E3052;
@@ -166,7 +220,7 @@
 
      <section>
       <h2>Beginn</h2>
-      <p>Erst einmal geht es darum, das Interesse abzufragen. Im Anschluss wollen wir ein gemeinsames Treffen in der Stadt veranstalten, in der die meisten Ehemaligen leben. Das erste Treffen steht schon fest, alle Infos findest du unter <a href="events.html" style="color:var(--purple);">Events</a>.</p>
+      <p>Erst einmal wollen wir herausfinden, wer dabei ist. Das erste Treffen steht schon fest, am 24. April 2027 auf dem Frühlingsfest in München. Alle Infos findest du unter <a href="events.html" style="color:var(--purple);">Events</a>.</p>
      </section>
 
      <section>
@@ -230,8 +284,9 @@
       </form>
 
       <div class="success" id="success" hidden>
-        <h2>Danke — wir haben dich notiert.</h2>
-        <p>Sobald es konkret wird, melden wir uns bei dir. Leite die Seite gern an andere deutsche Clongownians weiter.</p>
+        <h2>Fast geschafft</h2>
+        <p>Wir haben dir eine E-Mail geschickt. Bitte klick auf den Link darin, um deine Adresse zu bestätigen. Erst dann bist du eingetragen.</p>
+        <p style="color:var(--grey);font-size:15px;">Keine Mail bekommen? Schau kurz im Spam-Ordner nach.</p>
       </div>
      </section>
     </div>
@@ -243,6 +298,23 @@
     Eine unabhängige Initiative deutscher Ehemaliger des Clongowes Wood College.
     <div class="legal"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></div>
   </footer>
+
+  <section id="bestaetigt" class="legal-page">
+    <div class="lp-top"><div class="lp-wrap"><a class="lp-close" href="#">← Zur Startseite</a><div class="lp-title">Danke, du bist eingetragen</div></div></div>
+    <div class="lp-wrap lp-body">
+      <p>Deine E-Mail-Adresse ist bestätigt. Wir melden uns bei dir, sobald es Neuigkeiten gibt.</p>
+      <p>Das erste Treffen findet am Samstag, 24. April 2027, auf dem Frühlingsfest in München statt. Alle Details findest du unter <a href="events.html">Events</a>.</p>
+      <p>Kennst du andere deutsche Clongownians? Schick ihnen gern den Link zu dieser Seite.</p>
+    </div>
+  </section>
+
+  <section id="link-ungueltig" class="legal-page">
+    <div class="lp-top"><div class="lp-wrap"><a class="lp-close" href="#">← Zur Startseite</a><div class="lp-title">Link nicht gültig</div></div></div>
+    <div class="lp-wrap lp-body">
+      <p>Dieser Bestätigungslink funktioniert leider nicht. Vielleicht ist er unvollständig kopiert worden, oder die Anmeldung ist älter als 30 Tage und wurde deshalb gelöscht.</p>
+      <p>Trag dich am besten einfach noch einmal über das <a href="#form">Formular</a> ein. Bei Fragen erreichst du uns unter <a href="mailto:vincent.hegner@icloud.com">vincent.hegner@icloud.com</a>.</p>
+    </div>
+  </section>
 
   <section id="impressum" class="legal-page">
     <div class="lp-top"><div class="lp-wrap"><a class="lp-close" href="#">← Zurück zur Seite</a><div class="lp-title">Impressum</div></div></div>
