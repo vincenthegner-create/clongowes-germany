@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Events | Clongowes Alumni Deutschland</title>
-<meta name="description" content="Treffen der deutschen Clongowes-Alumni. Als Nächstes das Frühlingsfest in München am 24. April 2027.">
+<meta name="description" content="Die nächsten Treffen der deutschen Clongownians, mit allen Infos und Anmeldung.">
 <meta name="theme-color" content="#52426A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Clongowes Alumni Deutschland">
-<meta property="og:title" content="Frühlingsfest München, 24. April 2027 | Clongowes Alumni Deutschland">
-<meta property="og:description" content="Das erste Treffen der deutschen Clongownians im Hippodrom auf dem Münchner Frühlingsfest, Samstag, 24. April 2027, ab 17 Uhr.">
+<meta property="og:title" content="Events | Clongowes Alumni Deutschland">
+<meta property="og:description" content="Die nächsten Treffen der deutschen Clongownians, mit allen Infos und Anmeldung.">
 <meta property="og:url" content="https://clongowes-germany.de/events.html">
 <link rel="preload" href="/fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -214,6 +214,10 @@
   .btn:hover{background:var(--purple-dark);}
   .textlink{color:var(--purple);font-weight:500;font-size:16px;text-decoration:none;border-bottom:1.5px solid var(--hair);padding-bottom:2px;cursor:pointer;background:none;}
   .textlink:hover{border-bottom-color:var(--purple);}
+  .past{list-style:none;margin:0;padding:0;}
+  .past li{padding:12px 0;border-bottom:1px solid var(--hair);color:var(--ink);}
+  .past small{display:block;color:var(--grey-soft);font-size:14px;}
+  .lead p{margin:0 0 14px;}
   .later{padding-block:50px 60px;border-top:1px solid var(--hair);margin-top:60px;max-width:640px;}
 </style>
 </head>
@@ -228,25 +232,12 @@
   <nav class="nav" aria-label="Hauptnavigation"><div class="nav-inner"><a href="index.html">Start</a><a href="events.html" aria-current="page">Events</a></div></nav>
 
   <main>
-    <section class="event">
-      <p class="kicker">Nächstes Treffen</p>
-      <h2>Frühlingsfest in München</h2>
-      <p class="lead" style="max-width:62ch;">Unser erstes Treffen findet auf dem Münchner Frühlingsfest statt, der kleinen Schwester der Wiesn. Ein Abend im Hippodrom auf der Theresienwiese, mit alten Bekannten und OCs, die du vielleicht noch nicht kennst.</p>
+    <div id="events"><p class="note" style="padding-block:60px;">Termine werden geladen …</p></div>
+    <noscript><p style="padding-block:40px;">Bitte aktiviere JavaScript, um die Termine zu sehen.</p></noscript>
 
-      <div class="facts">
-        <div class="fact"><span class="k">Datum</span><span class="v">Samstag, 24. April 2027</span></div>
-        <div class="fact"><span class="k">Uhrzeit</span><span class="v">17:00 Uhr<small>Treffpunkt vor dem Zelt, ab 17:30 Uhr sitzen wir am reservierten Tisch.</small></span></div>
-        <div class="fact"><span class="k">Ort</span><span class="v">Festzelt Hippodrom, Theresienwiese<small>Den genauen Treffpunkt schicken wir rechtzeitig vorher.</small></span></div>
-        <div class="fact"><span class="k">Unterkunft</span><span class="v">Organisiert jeder selbst<small>Wer von außerhalb kommt, sollte früh buchen.</small></span></div>
-        <div class="fact"><span class="k">Kosten</span><span class="v">Ca. 40 € pro Person<small>Als Gutschein für Essen und Getränke im Zelt.</small></span></div>
-        <div class="fact"><span class="k">Anreise</span><span class="v">U4 oder U5 bis Theresienwiese</span></div>
-      </div>
-
-      <div class="actions">
-        <a class="btn" href="index.html?fest=1#form">Jetzt anmelden</a>
-        <button type="button" class="textlink" id="ics" style="padding:0 0 2px;border-radius:0;font-family:var(--sans);line-height:1.4;">In den Kalender eintragen</button>
-      </div>
-      <p class="note" style="margin-top:18px;">Die Anmeldung läuft über das Formular auf der Startseite. Wer angemeldet ist, bekommt den genauen Treffpunkt und alle weiteren Infos per E-Mail.</p>
+    <section class="later" id="past-wrap" hidden>
+      <h2>Vergangene Treffen</h2>
+      <ul class="past" id="past"></ul>
     </section>
 
     <section class="later">
@@ -261,26 +252,54 @@
     <div class="legal"><a href="index.html#impressum">Impressum</a><a href="index.html#datenschutz">Datenschutz</a></div>
   </footer>
 
+<script src="site.js"></script>
 <script>
-  document.getElementById("ics").addEventListener("click", function(){
-    var ics = [
-      "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Clongowes Alumni Deutschland//DE","CALSCALE:GREGORIAN",
-      "BEGIN:VEVENT",
-      "UID:fruehlingsfest-2027@clongowes-germany.de",
-      "DTSTAMP:20261218T120000Z",
-      "DTSTART:20270424T150000Z",
-      "DTEND:20270424T203000Z",
-      "SUMMARY:Clongowes Alumni Deutschland – Frühlingsfest München",
-      "LOCATION:Festzelt Hippodrom\\, Theresienwiese\\, München",
-      "DESCRIPTION:Treffen der deutschen Clongownians auf dem Frühlingsfest. Genauer Treffpunkt folgt per E-Mail. Infos unter https://clongowes-germany.de/events.html",
-      "END:VEVENT","END:VCALENDAR"
-    ].join("\r\n");
-    var blob = new Blob([ics], {type:"text/calendar;charset=utf-8"});
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "clongowes-fruehlingsfest-2027.ics";
-    document.body.appendChild(a); a.click(); a.remove();
+  var E = CW.esc;
+  function fact(k, v, note){
+    if(!v) return "";
+    return '<div class="fact"><span class="k">'+k+'</span><span class="v">'+E(v)+(note?'<small>'+E(note)+'</small>':'')+'</span></div>';
+  }
+  function card(ev, i){
+    var t = CW.time(ev.starts_at);
+    var html = '<section class="event">'
+      + '<p class="kicker">'+(i===0?'Nächstes Treffen':'Danach')+'</p>'
+      + '<h2>'+E(ev.title)+'</h2>'
+      + (ev.description?'<div class="lead" style="max-width:62ch;">'+CW.paras(ev.description)+'</div>':'')
+      + '<div class="facts">'
+      + fact('Datum', CW.dateLong(ev.starts_at))
+      + fact('Uhrzeit', t, ev.time_note)
+      + fact('Ort', ev.location, ev.location_note)
+      + fact('Unterkunft', ev.accommodation)
+      + fact('Kosten', ev.cost, ev.cost_note)
+      + fact('Anreise', ev.travel)
+      + '</div><div class="actions">'
+      + (ev.registration_open?'<a class="btn" href="index.html?event='+ev.id+'#form">Jetzt anmelden</a>':'<span class="note">Anmeldung geschlossen</span>')
+      + '<button type="button" class="textlink" data-ics="'+i+'" style="padding:0 0 2px;border-radius:0;font-family:var(--sans);line-height:1.4;">In den Kalender eintragen</button>'
+      + '</div>'
+      + (ev.registration_open?'<p class="note" style="margin-top:18px;">Die Anmeldung läuft über das Formular auf der Startseite. Wer angemeldet ist, bekommt alle weiteren Infos per E-Mail.</p>':'')
+      + '</section>';
+    return html;
+  }
+  var box = document.getElementById("events");
+  CW.upcomingEvents().then(function(list){
+    if(!list.length){
+      box.innerHTML = '<section class="event"><p class="kicker">Nächstes Treffen</p><h2>Noch kein Termin</h2><p>Gerade steht kein Treffen an. Trag dich auf der <a href="index.html#form" style="color:var(--purple);">Startseite</a> ein, dann erfährst du als Erstes davon.</p></section>';
+      return;
+    }
+    box.innerHTML = list.map(card).join('<div style="border-top:1px solid var(--hair);margin-top:50px;"></div>');
+    box.querySelectorAll('[data-ics]').forEach(function(b){
+      b.addEventListener('click', function(){ CW.downloadIcs(list[+b.getAttribute('data-ics')]); });
+    });
+  }).catch(function(){
+    box.innerHTML = '<section class="event"><p>Die Termine konnten gerade nicht geladen werden. Bitte versuch es später noch einmal.</p></section>';
   });
+  CW.pastEvents().then(function(list){
+    if(!list.length) return;
+    document.getElementById("past").innerHTML = list.map(function(ev){
+      return '<li><span>'+E(ev.title)+'</span><small>'+CW.dateShort(ev.starts_at)+(ev.location?', '+E(ev.location):'')+'</small></li>';
+    }).join('');
+    document.getElementById("past-wrap").hidden = false;
+  }).catch(function(){});
 </script>
 </body>
 </html>

@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Clongowes Alumni Deutschland</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Roboto';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/roboto-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Roboto';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/roboto-latin-500-normal.woff2) format('woff2');}
+@font-face{font-family:'Roboto';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/roboto-latin-700-normal.woff2) format('woff2');}
+:root{--purple:#52426A;--purple-dark:#3E3052;--ink:#3C3646;--grey:#676B6D;--grey-soft:#8A8D8F;--hair:#DED9E2;--bg:#F6F4F9;--red:#8A2B1B;--green:#2F6B3A;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Roboto",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;}
+header.top{background:var(--purple);color:#fff;}
+.wrap{max-width:1180px;margin:0 auto;padding-left:28px;padding-right:28px;}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:20px;}
+header.top h1{font-size:19px;font-weight:500;margin:0;}
+header.top h1 small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#C9BEE0;font-weight:500;}
+header.top .who{font-size:13px;color:#D9CFE8;display:flex;gap:16px;align-items:center;}
+header.top a{color:#fff;}
+nav.tabs{background:#fff;border-bottom:1px solid var(--hair);}
+nav.tabs .wrap{display:flex;gap:30px;}
+nav.tabs button{background:none;border:0;padding:16px 0 13px;font:inherit;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);border-bottom:2px solid transparent;cursor:pointer;}
+nav.tabs button[aria-selected="true"]{color:var(--purple-dark);border-bottom-color:var(--purple);}
+main{padding-block:28px 80px;}
+.card{background:#fff;border:1px solid var(--hair);border-radius:4px;padding:22px 24px;margin-bottom:20px;}
+h2{font-size:22px;font-weight:500;color:var(--purple);margin:0 0 14px;}
+h3{font-size:16px;font-weight:500;margin:0 0 10px;color:var(--ink);}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;}
+.row>.f{flex:1 1 200px;}
+label.l{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--purple-dark);margin-bottom:5px;}
+input[type=text],input[type=email],input[type=date],input[type=time],input[type=search],select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--hair);border-radius:3px;padding:9px 10px;}
+textarea{min-height:120px;resize:vertical;}
+input:focus,select:focus,textarea:focus{outline:2px solid #C9BEE0;border-color:var(--purple);}
+.chk{display:flex;gap:8px;align-items:center;cursor:pointer;}
+.chk input{accent-color:var(--purple);width:16px;height:16px;}
+.btn{font:inherit;font-weight:600;font-size:14px;background:var(--purple);color:#fff;border:0;border-radius:3px;padding:10px 18px;cursor:pointer;}
+.btn:hover{background:var(--purple-dark);}
+.btn.sec{background:#fff;color:var(--purple);border:1px solid var(--purple);}
+.btn.sec:hover{background:var(--bg);}
+.btn.danger{background:#fff;color:var(--red);border:1px solid #E5C9C3;}
+.btn.small{padding:6px 11px;font-size:13px;}
+.btn:disabled{opacity:.5;cursor:default;}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.bar .left,.bar .right{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;}
+.stat{background:#fff;border:1px solid var(--hair);border-radius:4px;padding:12px 18px;min-width:130px;}
+.stat b{display:block;font-size:24px;font-weight:500;color:var(--purple-dark);}
+.stat span{font-size:12px;color:var(--grey-soft);text-transform:uppercase;letter-spacing:.05em;}
+table{width:100%;border-collapse:collapse;background:#fff;}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--hair);vertical-align:top;}
+th{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--grey-soft);background:#FBFAFC;}
+td small{color:var(--grey-soft);display:block;}
+.tablewrap{overflow-x:auto;border:1px solid var(--hair);border-radius:4px;}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:#EFEAF5;color:var(--purple-dark);white-space:nowrap;}
+.pill.ok{background:#E3F0E5;color:var(--green);}
+.pill.warn{background:#F7EDE0;color:#80531A;}
+.pill.off{background:#EEE;color:#777;}
+.muted{color:var(--grey-soft);}
+.msg{padding:10px 14px;border-radius:3px;margin:10px 0;font-size:14px;}
+.msg.ok{background:#E3F0E5;color:var(--green);}
+.msg.err{background:#F6E2DE;color:var(--red);}
+.list-item{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--hair);}
+.list-item:last-child{border-bottom:0;}
+.list-item .t{font-weight:500;font-size:16px;}
+.actions{display:flex;gap:8px;flex-wrap:wrap;}
+.regs{background:#FBFAFC;border:1px solid var(--hair);border-radius:4px;padding:14px 16px;margin-top:10px;}
+#login{max-width:420px;margin:80px auto;}
+[hidden]{display:none!important;}
+@media (max-width:700px){.wrap{padding-left:16px;padding-right:16px;} .list-item{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<section id="login" hidden>
+  <div class="card">
+    <h2>Admin-Bereich</h2>
+    <p class="muted">Gib deine Mailadresse ein. Du bekommst einen Link, mit dem du dich einloggst.</p>
+    <form id="loginForm">
+      <label class="l" for="loginEmail">E-Mail</label>
+      <input type="email" id="loginEmail" required autocomplete="email">
+      <div style="margin-top:14px;"><button class="btn" type="submit">Login-Link schicken</button></div>
+    </form>
+    <div id="loginMsg"></div>
+  </div>
+</section>
+
+<section id="denied" hidden>
+  <div class="wrap"><div class="card" style="margin-top:60px;">
+    <h2>Kein Zugriff</h2>
+    <p>Dieses Konto ist nicht als Admin freigeschaltet.</p>
+    <button class="btn sec" data-logout>Abmelden</button>
+  </div></div>
+</section>
+
+<div id="app" hidden>
+  <header class="top"><div class="wrap">
+    <h1><small>Clongowes Alumni Deutschland</small>Admin</h1>
+    <div class="who"><span id="whoami"></span><a href="/" target="_blank" rel="noopener">Website</a><button class="btn sec small" data-logout>Abmelden</button></div>
+  </div></header>
+  <nav class="tabs"><div class="wrap" role="tablist">
+    <button role="tab" data-tab="members" aria-selected="true">Mitglieder</button>
+    <button role="tab" data-tab="events" aria-selected="false">Events</button>
+    <button role="tab" data-tab="news" aria-selected="false">News</button>
+  </div></nav>
+
+  <main class="wrap">
+    <div id="flash"></div>
+
+    <!-- MITGLIEDER -->
+    <section data-panel="members">
+      <div class="stats" id="memberStats"></div>
+      <div class="bar">
+        <div class="left">
+          <input type="search" id="memberSearch" placeholder="Suchen nach Name, Mail, Stadt, Jahrgang" style="width:300px;">
+          <select id="memberFilter" style="width:auto;">
+            <option value="all">Alle</option>
+            <option value="verified">Bestätigt</option>
+            <option value="unverified">Unbestätigt</option>
+            <option value="helper">Wollen mithelfen</option>
+            <option value="optout">Keine Rundmails</option>
+          </select>
+        </div>
+        <div class="right">
+          <button class="btn sec" id="memberCsv">Als CSV exportieren</button>
+          <button class="btn" id="memberAddToggle">Mitglied anlegen</button>
+        </div>
+      </div>
+
+      <div class="card" id="memberAdd" hidden>
+        <h3>Mitglied manuell anlegen</h3>
+        <p class="muted" style="margin-top:-4px;">Für Leute, die sich nicht über das Formular eingetragen haben. Das Mitglied gilt sofort als bestätigt und bekommt keine Bestätigungsmail.</p>
+        <form id="memberForm">
+          <div class="row">
+            <div class="f"><label class="l">Name</label><input type="text" name="name" required></div>
+            <div class="f"><label class="l">E-Mail</label><input type="email" name="email" required></div>
+          </div>
+          <div class="row" style="margin-top:12px;">
+            <div class="f"><label class="l">OC-Jahrgang</label><input type="text" name="oc_year" placeholder="z. B. OC15"></div>
+            <div class="f"><label class="l">Stadt</label><input type="text" name="city"></div>
+            <div class="f"><label class="l">Interesse</label><select name="interest"><option value="ja">Ja</option><option value="vielleicht">Vielleicht</option></select></div>
+          </div>
+          <div style="margin-top:12px;"><label class="l">Kommentar</label><input type="text" name="comment"></div>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;" id="memberEvents"></div>
+          <div style="margin-top:12px;"><label class="chk"><input type="checkbox" name="helper"> Will bei der Organisation mithelfen</label></div>
+          <div style="margin-top:16px;" class="actions"><button class="btn" type="submit">Anlegen</button><button class="btn sec" type="button" id="memberAddCancel">Abbrechen</button></div>
+        </form>
+      </div>
+
+      <div class="tablewrap"><table>
+        <thead><tr><th>Name</th><th>E-Mail</th><th>OC, Stadt</th><th>Interesse</th><th>Events</th><th>Status</th><th>Eingetragen</th><th></th></tr></thead>
+        <tbody id="memberRows"></tbody>
+      </table></div>
+    </section>
+
+    <!-- EVENTS -->
+    <section data-panel="events" hidden>
+      <div class="bar"><div class="left"><h2 style="margin:0;">Events</h2></div><div class="right"><button class="btn" id="eventNew">Neues Event</button></div></div>
+
+      <div class="card" id="eventEditor" hidden>
+        <h3 id="eventEditorTitle">Neues Event</h3>
+        <form id="eventForm">
+          <input type="hidden" name="id">
+          <div><label class="l">Titel</label><input type="text" name="title" required placeholder="z. B. Frühlingsfest in München"></div>
+          <div class="row" style="margin-top:12px;">
+            <div class="f"><label class="l">Datum</label><input type="date" name="date" required></div>
+            <div class="f"><label class="l">Beginn</label><input type="time" name="start" required></div>
+            <div class="f"><label class="l">Ende (optional)</label><input type="time" name="end"></div>
+          </div>
+          <div style="margin-top:12px;"><label class="l">Hinweis zur Uhrzeit</label><input type="text" name="time_note" placeholder="z. B. Treffpunkt vor dem Zelt, ab 17:30 Uhr sitzen wir am Tisch."></div>
+          <div class="row" style="margin-top:12px;">
+            <div class="f"><label class="l">Ort</label><input type="text" name="location"></div>
+            <div class="f"><label class="l">Hinweis zum Ort</label><input type="text" name="location_note"></div>
+          </div>
+          <div class="row" style="margin-top:12px;">
+            <div class="f"><label class="l">Kosten</label><input type="text" name="cost" placeholder="z. B. Ca. 40 € pro Person"></div>
+            <div class="f"><label class="l">Hinweis zu den Kosten</label><input type="text" name="cost_note"></div>
+          </div>
+          <div class="row" style="margin-top:12px;">
+            <div class="f"><label class="l">Unterkunft</label><input type="text" name="accommodation"></div>
+            <div class="f"><label class="l">Anreise</label><input type="text" name="travel"></div>
+          </div>
+          <div style="margin-top:12px;"><label class="l">Beschreibung</label><textarea name="description" placeholder="Leerzeile = neuer Absatz"></textarea></div>
+          <div class="row" style="margin-top:12px;gap:24px;">
+            <label class="chk"><input type="checkbox" name="published"> Auf der Website veröffentlicht</label>
+            <label class="chk"><input type="checkbox" name="registration_open" checked> Anmeldung offen</label>
+          </div>
+          <div style="margin-top:16px;" class="actions"><button class="btn" type="submit">Speichern</button><button class="btn sec" type="button" id="eventCancel">Abbrechen</button></div>
+        </form>
+      </div>
+
+      <div class="card" id="eventList"></div>
+    </section>
+
+    <!-- NEWS -->
+    <section data-panel="news" hidden>
+      <div class="bar"><div class="left"><h2 style="margin:0;">News</h2></div><div class="right"><button class="btn" id="newsNew">Neue News</button></div></div>
+
+      <div class="card" id="newsEditor" hidden>
+        <h3 id="newsEditorTitle">Neue News</h3>
+        <form id="newsForm">
+          <input type="hidden" name="id">
+          <div><label class="l">Titel</label><input type="text" name="title" required></div>
+          <div style="margin-top:12px;"><label class="l">Text</label><textarea name="body" required style="min-height:200px;" placeholder="Leerzeile = neuer Absatz. In der Mail wird automatisch „Hallo Vorname,“ davorgesetzt."></textarea></div>
+          <div style="margin-top:12px;"><label class="chk"><input type="checkbox" name="published"> Auf der Startseite veröffentlicht</label></div>
+          <div style="margin-top:16px;" class="actions"><button class="btn" type="submit">Speichern</button><button class="btn sec" type="button" id="newsCancel">Abbrechen</button></div>
+        </form>
+      </div>
+
+      <div class="card" id="newsList"></div>
+    </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(function(){
+  var SB_URL = "https://zuvosoehimmnxxgfknoh.supabase.co";
+  var SB_KEY = "sb_publishable_SFfLym0ZMC1UcXS8N2x5pQ_eCqzZTkX";
+  var TZ = "Europe/Berlin";
+  var sb = supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: "implicit" } });
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function fmtDate(iso){ return new Date(iso).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:TZ}); }
+  function fmtDateTime(iso){ return new Date(iso).toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",timeZone:TZ}) + " Uhr"; }
+  function berlinParts(iso){ var s = new Date(iso).toLocaleString("sv-SE",{timeZone:TZ}); return { date: s.slice(0,10), time: s.slice(11,16) }; }
+  function toIso(date, time){
+    // Eingabe gilt immer als Berliner Zeit, egal wo der Browser gerade steht.
+    var d = date.split("-").map(Number), t = time.split(":").map(Number);
+    var guess = Date.UTC(d[0], d[1]-1, d[2], t[0], t[1]);
+    var p = berlinParts(new Date(guess).toISOString());
+    var shown = Date.UTC(+p.date.slice(0,4), +p.date.slice(5,7)-1, +p.date.slice(8,10), +p.time.slice(0,2), +p.time.slice(3,5));
+    return new Date(guess - (shown - guess)).toISOString();
+  }
+  function flash(text, ok){
+    var el = $("#flash"); el.innerHTML = '<div class="msg '+(ok===false?'err':'ok')+'">'+esc(text)+'</div>';
+    window.scrollTo({top:0,behavior:"smooth"});
+    clearTimeout(flash.t); flash.t = setTimeout(function(){ el.innerHTML = ""; }, ok===false ? 9000 : 5000);
+  }
+  function fail(err){ console.error(err); flash("Fehler: " + (err && (err.message || err.error_description) || err), false); }
+  function csv(rows, filename){
+    var text = "\ufeff" + rows.map(function(r){ return r.map(function(v){ v = String(v==null?"":v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }).join(";"); }).join("\r\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"})); a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function show(id){ ["login","denied","app"].forEach(function(x){ $("#"+x).hidden = x !== id; }); }
+
+  // ---------- Auth ----------
+  $("#loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = $("#loginEmail").value.trim();
+    sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + "/admin.html" } }).then(function(r){
+      $("#loginMsg").innerHTML = r.error
+        ? '<div class="msg err">'+esc(r.error.message)+'</div>'
+        : '<div class="msg ok">Link ist unterwegs. Schau in dein Postfach und klick auf den Link.</div>';
+    });
+  });
+  $$("[data-logout]").forEach(function(b){ b.addEventListener("click", function(){ sb.auth.signOut().then(function(){ location.href = "/admin.html"; }); }); });
+
+  var started = false;
+  function boot(session){
+    if(!session){ show("login"); return; }
+    if(started) return;
+    sb.rpc("is_admin").then(function(r){
+      if(r.error || r.data !== true){ show("denied"); return; }
+      started = true;
+      $("#whoami").textContent = session.user.email;
+      show("app");
+      loadAll();
+    });
+  }
+  sb.auth.getSession().then(function(r){ boot(r.data.session); });
+  sb.auth.onAuthStateChange(function(_ev, session){ boot(session); });
+
+  // ---------- Tabs ----------
+  $$("[data-tab]").forEach(function(b){
+    b.addEventListener("click", function(){
+      $$("[data-tab]").forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+      $$("[data-panel]").forEach(function(p){ p.hidden = p.getAttribute("data-panel") !== b.getAttribute("data-tab"); });
+    });
+  });
+
+  // ---------- Data ----------
+  var state = { members: [], events: [], regs: [], news: [] };
+  function loadAll(){
+    return Promise.all([
+      sb.from("signups").select("id,created_at,name,email,oc_year,city,birthdate,interest,helper,comment,verified,verified_at,mail_optout,source").order("created_at",{ascending:false}),
+      sb.from("events").select("*").order("starts_at",{ascending:false}),
+      sb.from("event_registrations").select("id,event_id,signup_id,created_at"),
+      sb.from("news").select("*").order("published_at",{ascending:false})
+    ]).then(function(res){
+      res.forEach(function(r){ if(r.error) throw r.error; });
+      state.members = res[0].data; state.events = res[1].data; state.regs = res[2].data; state.news = res[3].data;
+      renderMembers(); renderEvents(); renderNews(); renderMemberEventChoices();
+    }).catch(fail);
+  }
+  function eventById(id){ return state.events.find(function(e){ return e.id === id; }); }
+  function memberById(id){ return state.members.find(function(m){ return m.id === id; }); }
+  function regsOfMember(id){ return state.regs.filter(function(r){ return r.signup_id === id; }); }
+  function regsOfEvent(id){ return state.regs.filter(function(r){ return r.event_id === id; }); }
+
+  // ---------- Mitglieder ----------
+  function memberStatus(m){
+    if(!m.verified) return '<span class="pill warn">Unbestätigt</span>';
+    return '<span class="pill ok">Bestätigt</span>' + (m.mail_optout ? ' <span class="pill off">Keine Rundmails</span>' : '') + (m.source === "manuell" ? ' <span class="pill">Manuell</span>' : '');
+  }
+  function filteredMembers(){
+    var q = $("#memberSearch").value.trim().toLowerCase();
+    var f = $("#memberFilter").value;
+    return state.members.filter(function(m){
+      if(f === "verified" && !m.verified) return false;
+      if(f === "unverified" && m.verified) return false;
+      if(f === "helper" && !m.helper) return false;
+      if(f === "optout" && !m.mail_optout) return false;
+      if(!q) return true;
+      return [m.name,m.email,m.city,m.oc_year,m.comment].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  function renderMembers(){
+    var all = state.members, v = all.filter(function(m){return m.verified;});
+    $("#memberStats").innerHTML =
+      '<div class="stat"><b>'+v.length+'</b><span>Bestätigt</span></div>' +
+      '<div class="stat"><b>'+(all.length - v.length)+'</b><span>Unbestätigt</span></div>' +
+      '<div class="stat"><b>'+v.filter(function(m){return m.helper;}).length+'</b><span>Wollen mithelfen</span></div>' +
+      '<div class="stat"><b>'+v.filter(function(m){return !m.mail_optout;}).length+'</b><span>Bekommen Rundmails</span></div>';
+    var rows = filteredMembers();
+    $("#memberRows").innerHTML = rows.length ? rows.map(function(m){
+      var evs = regsOfMember(m.id).map(function(r){ var e = eventById(r.event_id); return e ? esc(e.title) : ""; }).filter(Boolean).join("<br>");
+      return '<tr>'
+        + '<td>'+esc(m.name)+(m.helper?' <span class="pill">Hilft mit</span>':'')+(m.comment?'<small>'+esc(m.comment)+'</small>':'')+'</td>'
+        + '<td><a href="mailto:'+esc(m.email)+'">'+esc(m.email)+'</a></td>'
+        + '<td>'+esc(m.oc_year||"")+(m.oc_year&&m.city?', ':'')+esc(m.city||"")+'</td>'
+        + '<td>'+(m.interest==="ja"?"Ja":m.interest==="vielleicht"?"Vielleicht":esc(m.interest||""))+'</td>'
+        + '<td>'+(evs||'<span class="muted">–</span>')+'</td>'
+        + '<td>'+memberStatus(m)+'</td>'
+        + '<td>'+fmtDate(m.created_at)+'</td>'
+        + '<td><button class="btn danger small" data-del-member="'+m.id+'">Löschen</button></td>'
+        + '</tr>';
+    }).join("") : '<tr><td colspan="8" class="muted">Keine Einträge.</td></tr>';
+  }
+  $("#memberSearch").addEventListener("input", renderMembers);
+  $("#memberFilter").addEventListener("change", renderMembers);
+  $("#memberRows").addEventListener("click", function(e){
+    var id = e.target.getAttribute("data-del-member"); if(!id) return;
+    var m = memberById(id);
+    if(!confirm(m.name + " (" + m.email + ") endgültig löschen? Alle Event-Anmeldungen dieser Person werden mit gelöscht.")) return;
+    sb.from("signups").delete().eq("id", id).then(function(r){ if(r.error) return fail(r.error); flash(m.name + " wurde gelöscht."); loadAll(); });
+  });
+  $("#memberCsv").addEventListener("click", function(){
+    var rows = [["Name","E-Mail","OC-Jahrgang","Stadt","Geburtsdatum","Interesse","Hilft mit","Events","Bestätigt","Keine Rundmails","Kommentar","Eingetragen am","Quelle"]];
+    filteredMembers().forEach(function(m){
+      rows.push([m.name,m.email,m.oc_year,m.city,m.birthdate?fmtDate(m.birthdate):"",m.interest,m.helper?"ja":"nein",
+        regsOfMember(m.id).map(function(r){ var e = eventById(r.event_id); return e ? e.title : ""; }).join(", "),
+        m.verified?"ja":"nein",m.mail_optout?"ja":"nein",m.comment,fmtDate(m.created_at),m.source]);
+    });
+    csv(rows, "mitglieder-" + new Date().toISOString().slice(0,10) + ".csv");
+  });
+  function renderMemberEventChoices(){
+    var upcoming = state.events.filter(function(e){ return new Date(e.starts_at) > new Date(Date.now() - 864e5); });
+    $("#memberEvents").innerHTML = upcoming.length
+      ? '<label class="l">Für Events anmelden</label>' + upcoming.map(function(e){ return '<label class="chk"><input type="checkbox" name="ev" value="'+e.id+'"> '+esc(e.title)+', '+fmtDate(e.starts_at)+'</label>'; }).join("")
+      : "";
+  }
+  $("#memberAddToggle").addEventListener("click", function(){ $("#memberAdd").hidden = false; $("#memberForm").name.focus(); });
+  $("#memberAddCancel").addEventListener("click", function(){ $("#memberForm").reset(); $("#memberAdd").hidden = true; });
+  $("#memberForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var f = e.target;
+    var email = f.email.value.trim().toLowerCase();
+    if(state.members.some(function(m){ return (m.email||"").toLowerCase() === email; }) && !confirm("Unter dieser Mailadresse gibt es schon einen Eintrag. Trotzdem anlegen?")) return;
+    var row = { name: f.name.value.trim(), email: email, oc_year: f.oc_year.value.trim() || null, city: f.city.value.trim() || null,
+      interest: f.interest.value, comment: f.comment.value.trim() || null, helper: f.helper.checked,
+      verified: true, verified_at: new Date().toISOString(), source: "manuell" };
+    var evIds = $$('input[name="ev"]:checked', f).map(function(x){ return x.value; });
+    sb.from("signups").insert(row).select("id").single().then(function(r){
+      if(r.error) throw r.error;
+      if(!evIds.length) return;
+      return sb.from("event_registrations").insert(evIds.map(function(id){ return { event_id: id, signup_id: r.data.id }; })).then(function(r2){ if(r2.error) throw r2.error; });
+    }).then(function(){
+      flash(row.name + " wurde angelegt."); f.reset(); $("#memberAdd").hidden = true; loadAll();
+    }).catch(fail);
+  });
+
+  // ---------- Events ----------
+  function eventStatus(e){
+    var past = new Date(e.starts_at) < new Date();
+    return (e.published ? '<span class="pill ok">Veröffentlicht</span>' : '<span class="pill off">Entwurf</span>')
+      + (past ? ' <span class="pill off">Vorbei</span>' : (e.registration_open ? ' <span class="pill">Anmeldung offen</span>' : ' <span class="pill warn">Anmeldung zu</span>'));
+  }
+  var openRegs = {};
+  function renderEvents(){
+    var el = $("#eventList");
+    if(!state.events.length){ el.innerHTML = '<p class="muted">Noch keine Events.</p>'; return; }
+    el.innerHTML = state.events.map(function(e){
+      var regs = regsOfEvent(e.id);
+      var inner = "";
+      if(openRegs[e.id]){
+        var registered = regs.map(function(r){ return memberById(r.signup_id); }).filter(Boolean);
+        var others = state.members.filter(function(m){ return m.verified && !regs.some(function(r){ return r.signup_id === m.id; }); });
+        inner = '<div class="regs">'
+          + (registered.length ? '<table><thead><tr><th>Name</th><th>E-Mail</th><th>OC, Stadt</th><th></th></tr></thead><tbody>'
+            + registered.map(function(m){ var reg = regs.find(function(r){ return r.signup_id === m.id; });
+                return '<tr><td>'+esc(m.name)+(m.verified?'':' <span class="pill warn">Unbestätigt</span>')+'</td><td>'+esc(m.email)+'</td><td>'+esc(m.oc_year||"")+(m.oc_year&&m.city?', ':'')+esc(m.city||"")+'</td><td><button class="btn danger small" data-unreg="'+reg.id+'">Abmelden</button></td></tr>'; }).join("")
+            + '</tbody></table>' : '<p class="muted">Noch niemand angemeldet.</p>')
+          + '<div class="row" style="margin-top:12px;"><div class="f"><select data-add-select="'+e.id+'"><option value="">Mitglied hinzufügen …</option>'
+          + others.map(function(m){ return '<option value="'+m.id+'">'+esc(m.name)+' ('+esc(m.email)+')</option>'; }).join("")
+          + '</select></div><button class="btn small" data-add-reg="'+e.id+'">Hinzufügen</button>'
+          + '<button class="btn sec small" data-reg-csv="'+e.id+'">Teilnehmer als CSV</button></div></div>';
+      }
+      return '<div class="list-item"><div style="flex:1;min-width:0;">'
+        + '<div class="t">'+esc(e.title)+'</div>'
+        + '<div class="muted">'+fmtDateTime(e.starts_at)+(e.location?', '+esc(e.location):'')+'</div>'
+        + '<div style="margin-top:6px;">'+eventStatus(e)+' <span class="pill">'+regs.length+' angemeldet</span></div>'
+        + inner + '</div>'
+        + '<div class="actions"><button class="btn sec small" data-toggle-regs="'+e.id+'">'+(openRegs[e.id]?'Teilnehmer ausblenden':'Teilnehmer')+'</button>'
+        + '<button class="btn sec small" data-edit-event="'+e.id+'">Bearbeiten</button>'
+        + '<button class="btn danger small" data-del-event="'+e.id+'">Löschen</button></div></div>';
+    }).join("");
+  }
+  function openEventEditor(e){
+    var f = $("#eventForm"); f.reset();
+    $("#eventEditorTitle").textContent = e ? "Event bearbeiten" : "Neues Event";
+    f.id.value = e ? e.id : "";
+    if(e){
+      var s = berlinParts(e.starts_at);
+      f.title.value = e.title; f.date.value = s.date; f.start.value = s.time;
+      f.end.value = e.ends_at ? berlinParts(e.ends_at).time : "";
+      ["time_note","location","location_note","cost","cost_note","accommodation","travel","description"].forEach(function(k){ f[k].value = e[k] || ""; });
+      f.published.checked = e.published; f.registration_open.checked = e.registration_open;
+    }
+    $("#eventEditor").hidden = false; f.title.focus();
+    $("#eventEditor").scrollIntoView({behavior:"smooth"});
+  }
+  $("#eventNew").addEventListener("click", function(){ openEventEditor(null); });
+  $("#eventCancel").addEventListener("click", function(){ $("#eventEditor").hidden = true; });
+  $("#eventForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var f = ev.target;
+    var row = { title: f.title.value.trim(), starts_at: toIso(f.date.value, f.start.value),
+      ends_at: f.end.value ? toIso(f.date.value, f.end.value) : null,
+      published: f.published.checked, registration_open: f.registration_open.checked };
+    ["time_note","location","location_note","cost","cost_note","accommodation","travel","description"].forEach(function(k){ row[k] = f[k].value.trim() || null; });
+    if(row.ends_at && row.ends_at < row.starts_at) row.ends_at = new Date(new Date(row.ends_at).getTime() + 864e5).toISOString();
+    var q = f.id.value ? sb.from("events").update(row).eq("id", f.id.value) : sb.from("events").insert(row);
+    q.then(function(r){ if(r.error) return fail(r.error); flash("Event gespeichert" + (row.published ? " und auf der Website sichtbar." : " (noch nicht veröffentlicht).")); $("#eventEditor").hidden = true; loadAll(); });
+  });
+  $("#eventList").addEventListener("click", function(ev){
+    var t = ev.target, id;
+    if((id = t.getAttribute("data-toggle-regs"))){ openRegs[id] = !openRegs[id]; renderEvents(); }
+    else if((id = t.getAttribute("data-edit-event"))){ openEventEditor(eventById(id)); }
+    else if((id = t.getAttribute("data-del-event"))){
+      var e = eventById(id), n = regsOfEvent(id).length;
+      if(!confirm("„" + e.title + "“ löschen?" + (n ? " Die " + n + " Anmeldungen dazu werden ebenfalls gelöscht." : ""))) return;
+      sb.from("events").delete().eq("id", id).then(function(r){ if(r.error) return fail(r.error); flash("Event gelöscht."); loadAll(); });
+    }
+    else if((id = t.getAttribute("data-unreg"))){
+      var reg = state.regs.find(function(r){ return r.id === id; }), m = memberById(reg.signup_id);
+      if(!confirm(m.name + " von diesem Event abmelden?")) return;
+      sb.from("event_registrations").delete().eq("id", id).then(function(r){ if(r.error) return fail(r.error); loadAll(); });
+    }
+    else if((id = t.getAttribute("data-add-reg"))){
+      var sel = $('[data-add-select="'+id+'"]'); if(!sel.value) return;
+      sb.from("event_registrations").insert({ event_id: id, signup_id: sel.value }).then(function(r){ if(r.error) return fail(r.error); loadAll(); });
+    }
+    else if((id = t.getAttribute("data-reg-csv"))){
+      var e2 = eventById(id);
+      var rows = [["Name","E-Mail","OC-Jahrgang","Stadt","Bestätigt","Angemeldet am"]];
+      regsOfEvent(id).forEach(function(r){ var m = memberById(r.signup_id); if(m) rows.push([m.name,m.email,m.oc_year,m.city,m.verified?"ja":"nein",fmtDate(r.created_at)]); });
+      csv(rows, "teilnehmer-" + e2.title.toLowerCase().replace(/[^a-z0-9äöüß]+/g,"-") + ".csv");
+    }
+  });
+
+  // ---------- News ----------
+  function recipientsCount(){ return state.members.filter(function(m){ return m.verified && !m.mail_optout; }).length; }
+  function renderNews(){
+    var el = $("#newsList");
+    if(!state.news.length){ el.innerHTML = '<p class="muted">Noch keine News.</p>'; return; }
+    var n = recipientsCount();
+    el.innerHTML = state.news.map(function(x){
+      var mailed = x.mailed_at ? '<span class="pill ok">Verschickt am '+fmtDate(x.mailed_at)+' an '+x.mailed_count+'</span>' : '<span class="pill off">Nicht verschickt</span>';
+      return '<div class="list-item"><div style="flex:1;min-width:0;">'
+        + '<div class="t">'+esc(x.title)+'</div>'
+        + '<div class="muted">'+fmtDate(x.published_at)+'</div>'
+        + '<div style="margin-top:6px;">'+(x.published?'<span class="pill ok">Auf der Startseite</span>':'<span class="pill off">Entwurf</span>')+' '+mailed+'</div>'
+        + '<p class="muted" style="margin:8px 0 0;white-space:pre-line;">'+esc(x.body.length > 220 ? x.body.slice(0,220) + " …" : x.body)+'</p>'
+        + '</div><div class="actions">'
+        + '<button class="btn sec small" data-edit-news="'+x.id+'">Bearbeiten</button>'
+        + '<button class="btn sec small" data-test-news="'+x.id+'">Testmail an mich</button>'
+        + '<button class="btn small" data-send-news="'+x.id+'"'+(x.mailed_at?' disabled':'')+'>An '+n+(n===1?' Mitglied':' Mitglieder')+' senden</button>'
+        + '<button class="btn danger small" data-del-news="'+x.id+'">Löschen</button></div></div>';
+    }).join("");
+  }
+  function openNewsEditor(x){
+    var f = $("#newsForm"); f.reset();
+    $("#newsEditorTitle").textContent = x ? "News bearbeiten" : "Neue News";
+    f.id.value = x ? x.id : "";
+    if(x){ f.title.value = x.title; f.body.value = x.body; f.published.checked = x.published; }
+    $("#newsEditor").hidden = false; f.title.focus();
+  }
+  $("#newsNew").addEventListener("click", function(){ openNewsEditor(null); });
+  $("#newsCancel").addEventListener("click", function(){ $("#newsEditor").hidden = true; });
+  $("#newsForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var f = ev.target;
+    var row = { title: f.title.value.trim(), body: f.body.value.trim(), published: f.published.checked };
+    var existing = f.id.value && state.news.find(function(x){ return x.id === f.id.value; });
+    if(row.published && (!existing || !existing.published)) row.published_at = new Date().toISOString();
+    var q = f.id.value ? sb.from("news").update(row).eq("id", f.id.value) : sb.from("news").insert(row);
+    q.then(function(r){ if(r.error) return fail(r.error); flash("News gespeichert."); $("#newsEditor").hidden = true; loadAll(); });
+  });
+  function sendNews(id, test, btn){
+    btn.disabled = true; var label = btn.textContent; btn.textContent = "Wird gesendet …";
+    sb.functions.invoke("send-news", { body: { news_id: id, test: test } }).then(function(r){
+      btn.disabled = false; btn.textContent = label;
+      if(r.error){ return (r.error.context && r.error.context.json ? r.error.context.json() : Promise.resolve({})).then(function(j){ fail(j.error || r.error.message); }); }
+      if(r.data.errors && r.data.errors.length) flash("Teilweise fehlgeschlagen. Verschickt: " + r.data.sent + ". Fehler: " + r.data.errors[0], false);
+      else flash(test ? "Testmail ist unterwegs an dich." : "Verschickt an " + r.data.sent + " Mitglieder.");
+      loadAll();
+    });
+  }
+  $("#newsList").addEventListener("click", function(ev){
+    var t = ev.target, id, x;
+    if((id = t.getAttribute("data-edit-news"))){ openNewsEditor(state.news.find(function(n){ return n.id === id; })); }
+    else if((id = t.getAttribute("data-test-news"))){ sendNews(id, true, t); }
+    else if((id = t.getAttribute("data-send-news"))){
+      x = state.news.find(function(n){ return n.id === id; });
+      if(!confirm("„" + x.title + "“ jetzt an " + recipientsCount() + " bestätigte Mitglieder schicken? Das lässt sich nicht rückgängig machen.")) return;
+      sendNews(id, false, t);
+    }
+    else if((id = t.getAttribute("data-del-news"))){
+      x = state.news.find(function(n){ return n.id === id; });
+      if(!confirm("„" + x.title + "“ löschen?")) return;
+      sb.from("news").delete().eq("id", id).then(function(r){ if(r.error) return fail(r.error); flash("News gelöscht."); loadAll(); });
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -157,6 +157,10 @@
   .check input{accent-color:var(--purple);width:17px;height:17px;transform:translateY(2px);}
   .check a{color:var(--purple);}
   .check small{display:block;color:var(--grey-soft);font-size:14px;line-height:1.5;margin-top:4px;}
+  .news-item{padding:0 0 22px;margin:0 0 22px;border-bottom:1px solid var(--hair);}
+  .news-item:last-child{border-bottom:0;margin-bottom:0;}
+  .news-item h3{font-weight:500;font-size:20px;color:var(--ink);margin:0 0 8px;}
+  .news-date{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--grey-soft);margin:0 0 4px;}
   .festbox{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:22px 0;}
 
   button{font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:.02em;
@@ -211,6 +215,11 @@
   <main>
    <div class="grid">
     <div class="col">
+     <section id="news-wrap" hidden>
+      <h2>Neuigkeiten</h2>
+      <div id="news"></div>
+     </section>
+
      <section>
       <p class="lead">Es gibt eine kleine, aber echte Gemeinschaft deutscher Clongownians. OCs aus Deutschland ebenso wie solche, die heute hier leben. Bislang fehlt uns ein einfacher Weg, in Kontakt zu bleiben. Genau das wollen wir ändern.</p>
      </section>
@@ -222,7 +231,7 @@
 
      <section>
       <h2>Beginn</h2>
-      <p>Erst einmal wollen wir herausfinden, wer dabei ist. Das erste Treffen steht schon fest, am 24. April 2027 auf dem Frühlingsfest in München. Alle Infos findest du unter <a href="events.html" style="color:var(--purple);">Events</a>.</p>
+      <p>Erst einmal wollen wir herausfinden, wer dabei ist.<span id="next-event"></span> Alle Infos findest du unter <a href="events.html" style="color:var(--purple);">Events</a>.</p>
      </section>
 
      <section>
@@ -270,9 +279,9 @@
           <label class="radio"><input type="radio" name="interest" value="vielleicht"><span><b>Vielleicht, haltet mich auf dem Laufenden.</b><small>Erst mehr erfahren, dann entscheiden.</small></span></label>
         </fieldset>
 
-        <div class="festbox"><fieldset class="fest">
-          <legend>Frühlingsfest München</legend>
-          <label class="check"><input type="checkbox" id="fest" name="fest"><span><b style="font-weight:600;">Ich komme zum Frühlingsfest am Samstag, 24. April 2027.</b><small>Ab 17 Uhr im Hippodrom auf der Theresienwiese, ca. 40 € pro Person als Gutschein für Essen und Getränke. <a href="events.html">Mehr Infos</a></small></span></label>
+        <div class="festbox" id="eventbox" hidden><fieldset class="fest">
+          <legend>Anmeldung für ein Treffen</legend>
+          <div id="eventopts" style="display:flex;flex-direction:column;gap:14px;"></div>
         </fieldset></div>
 
         <label class="check"><input type="checkbox" id="helper" name="helper"><span>Ich würde bei der Organisation mithelfen.</span></label>
@@ -292,7 +301,7 @@
 
       <div class="success" id="success" hidden>
         <h2>Fast geschafft</h2>
-        <p>Wir haben dir eine E-Mail geschickt. Bitte klick auf den Link darin, um deine Adresse zu bestätigen. Erst dann bist du eingetragen<span id="success-fest" hidden> und für das Frühlingsfest angemeldet</span>.</p>
+        <p>Wir haben dir eine E-Mail geschickt. Bitte klick auf den Link darin, um deine Adresse zu bestätigen. Erst dann bist du eingetragen<span id="success-fest" hidden> und für das Treffen angemeldet</span>.</p>
         <p style="color:var(--grey);font-size:15px;">Keine Mail bekommen? Schau kurz im Spam-Ordner nach.</p>
       </div>
      </section>
@@ -310,18 +319,25 @@
     <div class="lp-top"><div class="lp-wrap"><a class="lp-close" href="#">← Zur Startseite</a><div class="lp-title">Danke, du bist eingetragen</div></div></div>
     <div class="lp-wrap lp-body">
       <p>Deine E-Mail-Adresse ist bestätigt. Wir melden uns bei dir, sobald es Neuigkeiten gibt.</p>
-      <p>Das erste Treffen findet am Samstag, 24. April 2027, auf dem Frühlingsfest in München statt. Alle Details findest du unter <a href="events.html">Events</a>.</p>
+      <p>Alle anstehenden Treffen findest du unter <a href="events.html">Events</a>.</p>
       <p>Kennst du andere deutsche Clongownians? Schick ihnen gern den Link zu dieser Seite.</p>
     </div>
   </section>
 
   <section id="bestaetigt-fest" class="legal-page">
-    <div class="lp-top"><div class="lp-wrap"><a class="lp-close" href="#">← Zur Startseite</a><div class="lp-title">Danke, wir sehen uns im April</div></div></div>
+    <div class="lp-top"><div class="lp-wrap"><a class="lp-close" href="#">← Zur Startseite</a><div class="lp-title">Danke, du bist angemeldet</div></div></div>
     <div class="lp-wrap lp-body">
-      <p>Deine E-Mail-Adresse ist bestätigt und du bist für das Frühlingsfest angemeldet.</p>
-      <p>Wir treffen uns am Samstag, 24. April 2027, um 17 Uhr vor dem Hippodrom auf der Theresienwiese. Ab 17:30 Uhr sitzen wir am reservierten Tisch. Rechne mit ca. 40 € pro Person, die du als Gutschein für Essen und Getränke bekommst. Um eine Unterkunft kümmert sich jeder selbst.</p>
-      <p>Den genauen Treffpunkt schicken wir dir rechtzeitig per E-Mail. Falls du doch nicht kannst, sag uns einfach unter <a href="mailto:vincent.hegner@icloud.com">vincent.hegner@icloud.com</a> Bescheid.</p>
-      <p>Alle Details findest du auch unter <a href="events.html">Events</a>.</p>
+      <p>Deine E-Mail-Adresse ist bestätigt und deine Anmeldung für das Treffen gilt.</p>
+      <p>Den genauen Treffpunkt und alles Weitere schicken wir dir rechtzeitig per E-Mail. Falls du doch nicht kannst, sag uns einfach per <a href="mailto:vincent.hegner@icloud.com">Mail</a> Bescheid.</p>
+      <p>Alle Details findest du unter <a href="events.html">Events</a>.</p>
+    </div>
+  </section>
+
+  <section id="abgemeldet" class="legal-page">
+    <div class="lp-top"><div class="lp-wrap"><a class="lp-close" href="#">← Zur Startseite</a><div class="lp-title">Du bekommst keine Rundmails mehr</div></div></div>
+    <div class="lp-wrap lp-body">
+      <p>Wir schicken dir ab jetzt keine Neuigkeiten mehr per E-Mail. Deine Anmeldung bleibt bestehen, und zu Treffen, für die du angemeldet bist, melden wir uns weiterhin.</p>
+      <p>Möchtest du komplett gelöscht werden oder dich wieder anmelden, schreib uns einfach eine <a href="mailto:vincent.hegner@icloud.com">Mail</a>.</p>
     </div>
   </section>
 
@@ -368,7 +384,7 @@
         <li>Stadt (optional)</li>
         <li>Geburtsdatum (optional)</li>
         <li>Angabe deines Interesses („Ja" / „Vielleicht")</li>
-        <li>Angabe, ob du dich für ein Treffen (derzeit das Frühlingsfest am 24. April 2027) anmeldest</li>
+        <li>Anmeldungen für Treffen, die du im Formular auswählst</li>
         <li>Angabe, ob du bei der Organisation mithelfen möchtest</li>
         <li>Kommentar (optional)</li>
       </ul>
@@ -377,13 +393,14 @@
       <p>Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO, die du durch Absenden des Formulars und Bestätigung deiner E-Mail-Adresse erteilst. Du kannst deine Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, z. B. formlos per E-Mail an die oben genannte Adresse.</p>
       <h4>Bestätigungsverfahren (Double-Opt-in)</h4>
       <p>Nach dem Absenden erhältst du eine E-Mail mit einem Bestätigungslink. Erst wenn du diesen bestätigst, gilt deine Anmeldung als aktiv. So stellen wir sicher, dass die angegebene Adresse tatsächlich dir gehört. Bestätigst du nicht, wird dein Eintrag nicht weiter verwendet und nach spätestens 30 Tagen gelöscht.</p>
+      <h4>Rundmails</h4>
+      <p>Wir schicken bestätigten Mitgliedern gelegentlich Neuigkeiten zu Treffen und zum Netzwerk per E-Mail. Jede dieser Mails enthält einen Link, mit dem du dich mit einem Klick davon abmelden kannst.</p>
       <h3>4. Hosting, Datenbank und E-Mail-Versand</h3>
       <p>Zur Bereitstellung dieser Website und zur Verarbeitung deiner Anfrage setzen wir sorgfältig ausgewählte Dienstleister als Auftragsverarbeiter (Art. 28 DSGVO) ein:</p>
       <ul>
         <li><strong>Hosting der Website:</strong> Netlify, Inc. (USA). Beim Aufruf der Seite werden technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt, abgerufene Datei) verarbeitet.</li>
         <li><strong>Datenbank:</strong> Supabase, Inc. Deine Formulardaten werden in einer Datenbank in einem Rechenzentrum in <strong>Frankfurt am Main (EU)</strong> gespeichert.</li>
         <li><strong>E-Mail-Versand:</strong> Resend (USA) für den Versand der Bestätigungs- und Benachrichtigungs-E-Mails.</li>
-        <li><strong>Interne Verwaltung:</strong> Notion Labs, Inc. (USA). Bestätigte Anmeldungen werden in eine nur intern zugängliche Notion-Datenbank übertragen, damit wir die Interessenten organisieren und mit dir Kontakt aufnehmen können.</li>
       </ul>
       <p class="muted">Soweit dabei Daten in die USA übermittelt werden, erfolgt dies auf Grundlage geeigneter Garantien (EU-Standardvertragsklauseln bzw. EU-US Data Privacy Framework). Die Verbindung zur Website ist durch TLS/HTTPS verschlüsselt; die Daten werden auch bei der Speicherung verschlüsselt.</p>
       <h3>5. Speicherdauer</h3>
@@ -407,12 +424,36 @@
     </div>
   </section>
 
+<script src="site.js"></script>
 <script>
   var SUPABASE_URL = "https://zuvosoehimmnxxgfknoh.supabase.co";
   var SUPABASE_KEY = "sb_publishable_SFfLym0ZMC1UcXS8N2x5pQ_eCqzZTkX";
 
   var form = document.getElementById("form");
-  if (/[?&]fest=1/.test(location.search)) { form.fest.checked = true; }
+  var E = CW.esc;
+  var wanted = (location.search.match(/[?&]event=([0-9a-f-]{36})/i) || [])[1];
+  var preFest = /[?&]fest=1/.test(location.search);
+  CW.upcomingEvents().then(function(list){
+    if(list.length){
+      var ev = list[0];
+      document.getElementById("next-event").textContent = " Das nächste Treffen ist am " + CW.dateShort(ev.starts_at) + ", " + ev.title + ".";
+    }
+    var open = list.filter(function(ev){ return ev.registration_open; });
+    if(!open.length) return;
+    document.getElementById("eventopts").innerHTML = open.map(function(ev, i){
+      var checked = (wanted && wanted === ev.id) || (preFest && i === 0);
+      var sub = CW.time(ev.starts_at) + (ev.location ? ", " + ev.location : "") + (ev.cost ? ". " + ev.cost : "") + ".";
+      return '<label class="check"><input type="checkbox" name="events" value="'+ev.id+'"'+(checked?' checked':'')+'><span><b style="font-weight:600;">'+E(ev.title)+', '+E(CW.dateLong(ev.starts_at))+'</b><small>'+E(sub)+' <a href="events.html">Mehr Infos</a></small></span></label>';
+    }).join("");
+    document.getElementById("eventbox").hidden = false;
+  }).catch(function(){});
+  CW.news(3).then(function(list){
+    if(!list.length) return;
+    document.getElementById("news").innerHTML = list.map(function(n){
+      return '<article class="news-item"><p class="news-date">'+CW.dateShort(n.published_at)+'</p><h3>'+E(n.title)+'</h3>'+CW.paras(n.body)+'</article>';
+    }).join("");
+    document.getElementById("news-wrap").hidden = false;
+  }).catch(function(){});
   var msg = document.getElementById("msg");
   var btn = document.getElementById("submit");
   function showError(t){ msg.textContent = t; msg.hidden = false; }
@@ -436,7 +477,7 @@
       email: email,
       interest: interestEl.value,
       helper: form.helper.checked,
-      fruehlingsfest_2027: form.fest.checked,
+      requested_events: Array.prototype.map.call(form.querySelectorAll('input[name="events"]:checked'), function(x){ return x.value; }),
       comment: form.comment.value.trim() || null
     };
     btn.disabled = true; btn.textContent = "Wird gesendet …";
@@ -452,7 +493,7 @@
     }).then(function(res){
       if(res.ok){
         form.hidden = true;
-        document.getElementById("success-fest").hidden = !payload.fruehlingsfest_2027;
+        document.getElementById("success-fest").hidden = !payload.requested_events.length;
         document.getElementById("success").hidden = false;
         document.getElementById("success").scrollIntoView({behavior:"smooth", block:"center"});
       } else {
