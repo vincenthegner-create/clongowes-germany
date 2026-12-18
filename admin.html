@@ -31,7 +31,7 @@ h3{font-size:16px;font-weight:500;margin:0 0 10px;color:var(--ink);}
 .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;}
 .row>.f{flex:1 1 200px;}
 label.l{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--purple-dark);margin-bottom:5px;}
-input[type=text],input[type=email],input[type=date],input[type=time],input[type=search],select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--hair);border-radius:3px;padding:9px 10px;}
+input[type=text],input[type=email],input[type=date],input[type=time],input[type=number],input[type=search],select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--hair);border-radius:3px;padding:9px 10px;}
 textarea{min-height:120px;resize:vertical;}
 input:focus,select:focus,textarea:focus{outline:2px solid #C9BEE0;border-color:var(--purple);}
 .chk{display:flex;gap:8px;align-items:center;cursor:pointer;}
@@ -182,6 +182,11 @@ td small{color:var(--grey-soft);display:block;}
             <div class="f"><label class="l">Unterkunft</label><input type="text" name="accommodation"></div>
             <div class="f"><label class="l">Anreise</label><input type="text" name="travel"></div>
           </div>
+          <div class="row" style="margin-top:12px;">
+            <div class="f"><label class="l">Anmeldeschluss (optional)</label><input type="date" name="deadline"></div>
+            <div class="f"><label class="l">Plätze (optional)</label><input type="number" name="capacity" min="1" step="1" placeholder="unbegrenzt"></div>
+          </div>
+          <p class="muted" style="margin:6px 0 0;font-size:13px;">Nach dem Anmeldeschluss (Ende des Tages) oder wenn alle Plätze vergeben sind, verschwindet das Event automatisch aus dem Formular. Über den Admin-Bereich kannst du trotzdem noch Leute eintragen.</p>
           <div style="margin-top:12px;"><label class="l">Beschreibung</label><textarea name="description" placeholder="Leerzeile = neuer Absatz"></textarea></div>
           <div class="row" style="margin-top:12px;gap:24px;">
             <label class="chk"><input type="checkbox" name="published"> Auf der Website veröffentlicht</label>
@@ -388,7 +393,10 @@ td small{color:var(--grey-soft);display:block;}
   function eventStatus(e){
     var past = new Date(e.starts_at) < new Date();
     return (e.published ? '<span class="pill ok">Veröffentlicht</span>' : '<span class="pill off">Entwurf</span>')
-      + (past ? ' <span class="pill off">Vorbei</span>' : (e.registration_open ? ' <span class="pill">Anmeldung offen</span>' : ' <span class="pill warn">Anmeldung zu</span>'));
+      + (past ? ' <span class="pill off">Vorbei</span>'
+        : !e.registration_open ? ' <span class="pill warn">Anmeldung zu</span>'
+        : (e.registration_deadline && new Date(e.registration_deadline) < new Date()) ? ' <span class="pill warn">Anmeldeschluss vorbei</span>'
+        : ' <span class="pill">Anmeldung offen' + (e.registration_deadline ? ' bis ' + fmtDate(e.registration_deadline) : '') + '</span>');
   }
   var openRegs = {};
   function renderEvents(){
@@ -413,7 +421,7 @@ td small{color:var(--grey-soft);display:block;}
       return '<div class="list-item"><div style="flex:1;min-width:0;">'
         + '<div class="t">'+esc(e.title)+'</div>'
         + '<div class="muted">'+fmtDateTime(e.starts_at)+(e.location?', '+esc(e.location):'')+'</div>'
-        + '<div style="margin-top:6px;">'+eventStatus(e)+' <span class="pill">'+regs.length+' angemeldet</span></div>'
+        + '<div style="margin-top:6px;">'+eventStatus(e)+' <span class="pill">'+regs.length+(e.capacity?' von '+e.capacity:'')+' angemeldet</span></div>'
         + inner + '</div>'
         + '<div class="actions"><button class="btn sec small" data-toggle-regs="'+e.id+'">'+(openRegs[e.id]?'Teilnehmer ausblenden':'Teilnehmer')+'</button>'
         + '<button class="btn sec small" data-edit-event="'+e.id+'">Bearbeiten</button>'
@@ -430,6 +438,8 @@ td small{color:var(--grey-soft);display:block;}
       f.end.value = e.ends_at ? berlinParts(e.ends_at).time : "";
       ["time_note","location","location_note","cost","cost_note","accommodation","travel","description"].forEach(function(k){ f[k].value = e[k] || ""; });
       f.published.checked = e.published; f.registration_open.checked = e.registration_open;
+      f.deadline.value = e.registration_deadline ? berlinParts(e.registration_deadline).date : "";
+      f.capacity.value = e.capacity || "";
     }
     $("#eventEditor").hidden = false; f.title.focus();
     $("#eventEditor").scrollIntoView({behavior:"smooth"});
@@ -441,7 +451,9 @@ td small{color:var(--grey-soft);display:block;}
     var f = ev.target;
     var row = { title: f.title.value.trim(), starts_at: toIso(f.date.value, f.start.value),
       ends_at: f.end.value ? toIso(f.date.value, f.end.value) : null,
-      published: f.published.checked, registration_open: f.registration_open.checked };
+      published: f.published.checked, registration_open: f.registration_open.checked,
+      registration_deadline: f.deadline.value ? toIso(f.deadline.value, "23:59") : null,
+      capacity: f.capacity.value ? parseInt(f.capacity.value, 10) : null };
     ["time_note","location","location_note","cost","cost_note","accommodation","travel","description"].forEach(function(k){ row[k] = f[k].value.trim() || null; });
     if(row.ends_at && row.ends_at < row.starts_at) row.ends_at = new Date(new Date(row.ends_at).getTime() + 864e5).toISOString();
     var q = f.id.value ? sb.from("events").update(row).eq("id", f.id.value) : sb.from("events").insert(row);

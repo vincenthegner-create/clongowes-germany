@@ -236,7 +236,7 @@
 
      <section>
       <h2>Weitersagen</h2>
-      <p>Wir kennen nicht jeden OC, deshalb sind wir auf deine Hilfe angewiesen. Leite die Umfrage gern weiter und erzähl anderen OCs davon.</p>
+      <p>Wir kennen nicht jeden OC, deshalb sind wir auf deine Hilfe angewiesen. Leite die Seite gern weiter und erzähl anderen OCs davon.</p>
      </section>
     </div>
 
@@ -275,7 +275,7 @@
 
         <fieldset>
           <legend>Dein Interesse</legend>
-          <label class="radio"><input type="radio" name="interest" value="ja" required><span><b>Ja, ich bin dabei.</b><small>Trag mich fest ein.</small></span></label>
+          <label class="radio"><input type="radio" name="interest" value="ja" required><span><b>Ja, nehmt mich ins Netzwerk auf.</b><small>Ich möchte über Treffen und Neuigkeiten informiert werden.</small></span></label>
           <label class="radio"><input type="radio" name="interest" value="vielleicht"><span><b>Vielleicht, haltet mich auf dem Laufenden.</b><small>Erst mehr erfahren, dann entscheiden.</small></span></label>
         </fieldset>
 
@@ -433,12 +433,13 @@
   var E = CW.esc;
   var wanted = (location.search.match(/[?&]event=([0-9a-f-]{36})/i) || [])[1];
   var preFest = /[?&]fest=1/.test(location.search);
-  CW.upcomingEvents().then(function(list){
+  Promise.all([CW.upcomingEvents(), CW.counts()]).then(function(res){
+    var list = res[0], counts = res[1];
     if(list.length){
       var ev = list[0];
       document.getElementById("next-event").textContent = " Das nächste Treffen ist am " + CW.dateShort(ev.starts_at) + ", " + ev.title + ".";
     }
-    var open = list.filter(function(ev){ return ev.registration_open; });
+    var open = list.filter(function(ev){ return CW.regState(ev, counts[ev.id]).open; });
     if(!open.length) return;
     document.getElementById("eventopts").innerHTML = open.map(function(ev, i){
       var checked = (wanted && wanted === ev.id) || (preFest && i === 0);
@@ -467,7 +468,7 @@
     var interestEl = form.querySelector('input[name="interest"]:checked');
     if(!name){ showError("Bitte gib deinen Namen an."); form.name.focus(); return; }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showError("Bitte gib eine gültige E-Mail-Adresse an."); form.email.focus(); return; }
-    if(!interestEl){ showError("Bitte wähle, ob du dabei bist oder es dir noch überlegst."); return; }
+    if(!interestEl){ showError("Bitte wähle, ob du ins Netzwerk möchtest oder es dir noch überlegst."); return; }
     if(!form.consent.checked){ showError("Bitte bestätige die Datenschutzhinweise, um fortzufahren."); return; }
     var payload = {
       name: name,

@@ -214,6 +214,14 @@
   .btn:hover{background:var(--purple-dark);}
   .textlink{color:var(--purple);font-weight:500;font-size:16px;text-decoration:none;border-bottom:1.5px solid var(--hair);padding-bottom:2px;cursor:pointer;background:none;}
   .textlink:hover{border-bottom-color:var(--purple);}
+  /* Status-Pill */
+  .ev-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-bottom:14px;}
+  .ev-head h2{margin:0;}
+  .pill{display:inline-flex;align-items:center;gap:11px;background:#fff;border:1px solid #D4D4D4;border-radius:999px;
+    padding:7px 18px 7px 8px;font-size:14px;font-weight:400;letter-spacing:.04em;color:#111;white-space:nowrap;line-height:1.2;}
+  .pill-dot{width:24px;height:24px;border-radius:50%;flex:0 0 auto;
+    background:radial-gradient(circle,#C2AA8A 0 4px,#D8CCBC 4.5px 7.5px,#EAE2D8 8px 12px);}
+  .people{font-size:15px;color:var(--ink);margin:0 0 0 2px;}
   .past{list-style:none;margin:0;padding:0;}
   .past li{padding:12px 0;border-bottom:1px solid var(--hair);color:var(--ink);}
   .past small{display:block;color:var(--grey-soft);font-size:14px;}
@@ -261,9 +269,10 @@
   }
   function card(ev, i){
     var t = CW.time(ev.starts_at);
+    var st = CW.regState(ev, counts[ev.id]);
     var html = '<section class="event">'
       + '<p class="kicker">'+(i===0?'Nächstes Treffen':'Danach')+'</p>'
-      + '<h2>'+E(ev.title)+'</h2>'
+      + '<div class="ev-head"><h2>'+E(ev.title)+'</h2>'+CW.pill(st.label)+'</div>'
       + (ev.description?'<div class="lead" style="max-width:62ch;">'+CW.paras(ev.description)+'</div>':'')
       + '<div class="facts">'
       + fact('Datum', CW.dateLong(ev.starts_at))
@@ -273,15 +282,18 @@
       + fact('Kosten', ev.cost, ev.cost_note)
       + fact('Anreise', ev.travel)
       + '</div><div class="actions">'
-      + (ev.registration_open?'<a class="btn" href="index.html?event='+ev.id+'#form">Jetzt anmelden</a>':'<span class="note">Anmeldung geschlossen</span>')
+      + (st.open?'<a class="btn" href="index.html?event='+ev.id+'#form">Jetzt anmelden</a>':'')
+      + (st.people?'<span class="people">'+E(st.people)+'</span>':'')
       + '<button type="button" class="textlink" data-ics="'+i+'" style="padding:0 0 2px;border-radius:0;font-family:var(--sans);line-height:1.4;">In den Kalender eintragen</button>'
       + '</div>'
-      + (ev.registration_open?'<p class="note" style="margin-top:18px;">Die Anmeldung läuft über das Formular auf der Startseite. Wer angemeldet ist, bekommt alle weiteren Infos per E-Mail.</p>':'')
+      + (st.open?'<p class="note" style="margin-top:18px;">Die Anmeldung läuft über das Formular auf der Startseite. Wer angemeldet ist, bekommt alle weiteren Infos per E-Mail.</p>':'')
       + '</section>';
     return html;
   }
   var box = document.getElementById("events");
-  CW.upcomingEvents().then(function(list){
+  var counts = {};
+  Promise.all([CW.upcomingEvents(), CW.counts()]).then(function(res){
+    var list = res[0]; counts = res[1];
     if(!list.length){
       box.innerHTML = '<section class="event"><p class="kicker">Nächstes Treffen</p><h2>Noch kein Termin</h2><p>Gerade steht kein Treffen an. Trag dich auf der <a href="index.html#form" style="color:var(--purple);">Startseite</a> ein, dann erfährst du als Erstes davon.</p></section>';
       return;

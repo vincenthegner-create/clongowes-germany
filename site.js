@@ -35,6 +35,31 @@ var CW = (function () {
     var cutoff = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
     return get("events?select=id,title,starts_at,location&published=eq.true&starts_at=lt." + encodeURIComponent(cutoff) + "&order=starts_at.desc&limit=10");
   }
+  function counts() {
+    return fetch(URL_ + "/rest/v1/rpc/event_counts", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: "{}" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (rows) { var m = {}; rows.forEach(function (x) { m[x.event_id] = x; }); return m; })
+      .catch(function () { return {}; });
+  }
+  /* Anmeldestatus eines Events: open, label (für die Pill), people (Satz zur Teilnehmerzahl oder leer) */
+  function regState(ev, c) {
+    c = c || { confirmed: 0, taken: 0 };
+    var now = Date.now();
+    var st = { open: false, label: "", people: "" };
+    if (c.confirmed >= 3) st.people = c.confirmed + " OCs sind schon dabei";
+    if (!ev.registration_open) { st.label = "Anmeldung geschlossen"; return st; }
+    if (ev.registration_deadline && new Date(ev.registration_deadline).getTime() < now) { st.label = "Anmeldung beendet"; return st; }
+    if (ev.capacity && c.taken >= ev.capacity) { st.label = "Ausgebucht"; return st; }
+    st.open = true;
+    var left = ev.capacity ? ev.capacity - c.taken : null;
+    if (left !== null && left <= 10) st.label = left === 1 ? "Noch 1 Platz" : "Noch " + left + " Plätze";
+    else if (ev.registration_deadline) st.label = "Anmeldung bis " + new Date(ev.registration_deadline).toLocaleDateString("de-DE", { day: "numeric", month: "long", timeZone: TZ });
+    else st.label = "Anmeldung offen";
+    return st;
+  }
+  function pill(label) {
+    return '<span class="pill"><span class="pill-dot" aria-hidden="true"></span>' + esc(label) + '</span>';
+  }
   function news(limit) {
     return get("news?select=id,title,body,published_at&published=eq.true&order=published_at.desc&limit=" + (limit || 5));
   }
@@ -62,5 +87,5 @@ var CW = (function () {
     document.body.appendChild(a); a.click(); a.remove();
   }
   return { URL: URL_, KEY: KEY, esc: esc, paras: paras, dateLong: dateLong, dateShort: dateShort, time: time,
-    upcomingEvents: upcomingEvents, pastEvents: pastEvents, news: news, downloadIcs: downloadIcs };
+    upcomingEvents: upcomingEvents, pastEvents: pastEvents, news: news, counts: counts, regState: regState, pill: pill, downloadIcs: downloadIcs };
 })();
